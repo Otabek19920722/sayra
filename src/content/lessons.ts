@@ -1,9 +1,11 @@
 // A1 darslari. Har bir dars: 10 ta so‘z, grammatika, matn, gapirish, yozish, yakuniy test.
 import type { Lesson, PlannedLesson } from '../lib/types';
+import { LESSONS_4_11 } from './lessons4to11';
+import { LESSONS_12_20 } from './lessons12to20';
 
 const TH = 'th — tilni tishlar orasiga qo‘yib aytiladi (s ham, z ham, t ham emas).';
 
-export const LESSONS: Lesson[] = [
+const LESSONS_1_3: Lesson[] = [
   // ------------------------------------------------------------------ 1
   {
     id: 'a1-01',
@@ -223,25 +225,15 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-/** Keyingi darslar rejasi (tayyorlanmoqda). */
+export const LESSONS: Lesson[] = [...LESSONS_1_3, ...LESSONS_4_11, ...LESSONS_12_20];
+
+/** Keyingi bosqich (A2) rejasi — tayyorlanmoqda. */
 export const PLANNED: PlannedLesson[] = [
-  { n: 4, level: 'A1', title: 'Uy va xonalar', grammar: 'there is / there are' },
-  { n: 5, level: 'A1', title: 'Kundalik ishlar', grammar: 'Present Simple: I work / he works' },
-  { n: 6, level: 'A1', title: 'Vaqt va kun tartibi', grammar: 'Soat; at / on / in (vaqt)' },
-  { n: 7, level: 'A1', title: 'Ovqat va ichimliklar', grammar: 'some / any; sanaladigan otlar' },
-  { n: 8, level: 'A1', title: 'Do‘konda', grammar: 'How much / How many; narxlar' },
-  { n: 9, level: 'A1', title: 'Shaharda yo‘l so‘rash', grammar: 'Buyruq gaplar; next to, between' },
-  { n: 10, level: 'A1', title: 'Ob-havo va fasllar', grammar: 'It is…; like + -ing' },
-  { n: 11, level: 'A1', title: 'Hozir nima qilyapsiz?', grammar: 'Present Continuous' },
-  { n: 12, level: 'A1', title: 'Kecha', grammar: 'was / were' },
-  { n: 13, level: 'A1', title: 'O‘tgan dam olish kunlari', grammar: 'Past Simple: -ed' },
-  { n: 14, level: 'A1', title: 'Sayohat', grammar: 'Past Simple: went, saw, ate' },
-  { n: 15, level: 'A1', title: 'Rejalar', grammar: 'going to' },
-  { n: 16, level: 'A1', title: 'Qobiliyatlar', grammar: 'can / can’t' },
-  { n: 17, level: 'A1', title: 'Taqqoslash', grammar: 'bigger, more beautiful' },
-  { n: 18, level: 'A1', title: 'Eng zo‘ri', grammar: 'the biggest, the most…' },
-  { n: 19, level: 'A1', title: 'Ish joyida', grammar: 'should / must' },
-  { n: 20, level: 'A1', title: 'Takrorlash va daraja imtihoni', grammar: 'A1 bo‘yicha umumiy takrorlash' },
+  { n: 21, level: 'A2', title: 'Hayotiy tajribalar', grammar: 'Present Perfect: I have been…' },
+  { n: 22, level: 'A2', title: 'Sog‘liq va shifokorda', grammar: 'have to; should (takror)' },
+  { n: 23, level: 'A2', title: 'Kelajak haqida', grammar: 'will / won’t' },
+  { n: 24, level: 'A2', title: 'Telefonda gaplashish', grammar: 'Could you…? Would you like…?' },
+  { n: 25, level: 'A2', title: 'Hikoya qilish', grammar: 'Past Continuous: I was working when…' },
 ];
 
 export function lessonById(id: string): Lesson | undefined {

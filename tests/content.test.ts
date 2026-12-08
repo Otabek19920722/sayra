@@ -11,7 +11,8 @@ import { tokenize } from '../src/lib/text';
 const words = (s: string) => tokenize(s).filter((t) => t.kind === 'word').map((t) => t.text);
 
 /** O‘zbekcha matnda o‘/g‘ faqat ‘ (U+2018) bilan, tutuq belgisi faqat ’ (U+2019) bilan yozilishi kerak. */
-function badUzbek(s: string): string | null {
+function badUzbek(s0: string): string | null {
+  const s = s0.replace(/\bo[’']clock\b/gi, ''); // o‘zbekcha izoh ichidagi inglizcha so‘z
   if (/[oOgG][’'`ʻʼ]/.test(s)) return 'o‘/g‘ noto‘g‘ri belgi bilan';
   if (/\p{L}['`ʼ]\p{L}/u.test(s)) return 'tutuq belgisi noto‘g‘ri';
   return null;

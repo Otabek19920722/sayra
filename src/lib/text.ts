@@ -40,15 +40,21 @@ export function paragraphs(text: string): string[] {
 
 /** So‘zning lug‘atdagi asosiy shaklini topish uchun nomzodlar: "families" → family, "worked" → work. */
 export function lemmaCandidates(word: string): string[] {
-  const w = norm(word).replace(/'s$/, '');
-  const c = [w];
+  const full = norm(word);
+  const w = full.replace(/'s$/, '');
+  const c = [full, w];
   const irregular: Record<string, string> = {
     am: 'be', is: 'be', are: 'be', was: 'be', were: 'be', been: 'be',
     has: 'have', had: 'have', does: 'do', did: 'do', went: 'go', gone: 'go',
     men: 'man', women: 'woman', children: 'child', people: 'person', feet: 'foot', teeth: 'tooth',
-    saw: 'see', seen: 'see', said: 'say', made: 'make', took: 'take', came: 'come', got: 'get',
-    knew: 'know', thought: 'think', told: 'tell', gave: 'give', found: 'find', ate: 'eat', ran: 'run',
+    saw: 'see', seen: 'see', said: 'say', made: 'make', took: 'take', taken: 'take', came: 'come', got: 'get',
+    knew: 'know', thought: 'think', told: 'tell', gave: 'give', found: 'find', ate: 'eat', eaten: 'eat', ran: 'run',
     better: 'good', best: 'good', worse: 'bad', worst: 'bad', "i'm": 'i', "it's": 'it',
+    bought: 'buy', brought: 'bring', flew: 'fly', flown: 'fly', drove: 'drive', driven: 'drive', swam: 'swim',
+    sang: 'sing', spoke: 'speak', spoken: 'speak', understood: 'understand', stood: 'stand', wore: 'wear',
+    sat: 'sit', met: 'meet', felt: 'feel', taught: 'teach', caught: 'catch', slept: 'sleep', sold: 'sell',
+    paid: 'pay', wrote: 'write', written: 'write', drank: 'drink', began: 'begin', broke: 'break', woke: 'wake',
+    heard: 'hear', kept: 'keep', lost: 'lose', sent: 'send', spent: 'spend', won: 'win', became: 'become',
   };
   if (irregular[w]) c.push(irregular[w]);
   if (w.endsWith('ies') && w.length > 4) c.push(w.slice(0, -3) + 'y');
@@ -63,8 +69,16 @@ export function lemmaCandidates(word: string): string[] {
     c.push(w.slice(0, -3), w.slice(0, -3) + 'e');
     if (/(.)\1ing$/.test(w)) c.push(w.slice(0, -4));
   }
-  if (w.endsWith('er') && w.length > 4) c.push(w.slice(0, -2), w.slice(0, -1));
-  if (w.endsWith('est') && w.length > 5) c.push(w.slice(0, -3), w.slice(0, -2));
+  if (w.endsWith('ier') && w.length > 4) c.push(w.slice(0, -3) + 'y');
+  if (w.endsWith('iest') && w.length > 5) c.push(w.slice(0, -4) + 'y');
+  if (w.endsWith('er') && w.length > 4) {
+    c.push(w.slice(0, -2), w.slice(0, -1));
+    if (/(.)\1er$/.test(w)) c.push(w.slice(0, -3));
+  }
+  if (w.endsWith('est') && w.length > 5) {
+    c.push(w.slice(0, -3), w.slice(0, -2));
+    if (/(.)\1est$/.test(w)) c.push(w.slice(0, -4));
+  }
   if (w.endsWith('ly') && w.length > 4) c.push(w.slice(0, -2));
   return Array.from(new Set(c));
 }

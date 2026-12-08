@@ -105,7 +105,7 @@ export function LessonsList() {
           </div>
         ))}
       </div>
-      <p class="tiny muted center">Qulfli darslar tayyorlanmoqda.</p>
+      <p class="tiny muted center">A1 kursi to‘liq. Qulfli A2 darslari tayyorlanmoqda.</p>
     </main>
   );
 }

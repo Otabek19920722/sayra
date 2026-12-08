@@ -220,7 +220,7 @@ export function ReadingSection({ lesson, voice, onDone }: SectionProps) {
 // ---------------------------------------------------------------- 4. Tinglash
 export function ListeningSection({ lesson, onDone }: SectionProps) {
   const items = useMemo(() => {
-    const sents = Array.from(new Set(sentences(lesson.text.en.replace(/^[A-Z][a-z]+:\s*/gm, '')).filter((s) => s.split(' ').length >= 3)));
+    const sents = Array.from(new Set(sentences(lesson.text.en.replace(/^[A-Z][\w-]*:\s*/gm, '')).filter((s) => s.split(' ').length >= 3)));
     const pick = shuffle(sents).slice(0, 3);
     const choose = pick.map((s) => {
       const options = shuffle([s, ...shuffle(sents.filter((x) => x !== s)).slice(0, 2)]);
