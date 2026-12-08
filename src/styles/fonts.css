@@ -1,0 +1,13 @@
+/* Shriftlar: faqat woff2, kerakli belgilar to‘plami (oflayn ishlash uchun ilova ichida) */
+@font-face{font-family:'Lexend';font-style:normal;font-display:swap;font-weight:400;src:url(../assets/fonts/lexend-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Lexend';font-style:normal;font-display:swap;font-weight:500;src:url(../assets/fonts/lexend-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Lexend';font-style:normal;font-display:swap;font-weight:600;src:url(../assets/fonts/lexend-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Lexend';font-style:normal;font-display:swap;font-weight:700;src:url(../assets/fonts/lexend-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Lexend';font-style:normal;font-display:swap;font-weight:400;src:url(../assets/fonts/lexend-latin-ext-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Lexend';font-style:normal;font-display:swap;font-weight:500;src:url(../assets/fonts/lexend-latin-ext-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Lexend';font-style:normal;font-display:swap;font-weight:600;src:url(../assets/fonts/lexend-latin-ext-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Lexend';font-style:normal;font-display:swap;font-weight:700;src:url(../assets/fonts/lexend-latin-ext-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:600;src:url(../assets/fonts/unbounded-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:400;src:url(../assets/fonts/noto-sans-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:400;src:url(../assets/fonts/noto-sans-latin-ext-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:400;src:url(../assets/fonts/noto-sans-greek-400-normal.woff2) format('woff2');}
