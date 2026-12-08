@@ -42,12 +42,21 @@ self.addEventListener('activate', (event) => {
       .then(() => self.clients.claim())
   );
 });
+// Bir domendagi boshqa ilova keshni o‘chirib yuborsa ham, keyingi ochilishda o‘zini tiklaydi
+async function heal() {
+  try {
+    const cache = await caches.open(CACHE);
+    const have = new Set((await cache.keys()).map((r) => r.url));
+    const missing = FILES.map((f) => new URL(f, self.registration.scope).href).filter((u) => !have.has(u));
+    if (missing.length) await cache.addAll(missing);
+  } catch (e) { /* internet yo‘q — keyingi safar */ }
+}
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (!req.url.startsWith(self.registration.scope)) return;
   if (req.mode === 'navigate') {
+    event.waitUntil(heal());
     event.respondWith(
       fetch(req).catch(() => caches.match(new URL('index.html', self.registration.scope).href, { ignoreVary: true }))
     );
